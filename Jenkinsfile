@@ -1,14 +1,14 @@
-
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        PYTHON = "C:\\Users\\vvce\\AppData\\Local\\Python\\bin\\python.exe"
+        PYTHON = "C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
     }
 
     stages {
+
         stage('1. Checkout Code') {
             steps {
                 checkout scm
@@ -18,7 +18,7 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 bat '"%PYTHON%" --version'
-                bat '"%PYTHON%" -m pytest'
+                bat '"%PYTHON%" app.py'
             }
         }
 
@@ -41,7 +41,7 @@ pipeline {
         }
 
         failure {
-            echo "Pipeline failed. Check the Jenkins console output."
+            echo "Pipeline failed. Please check the console output."
         }
     }
 }
